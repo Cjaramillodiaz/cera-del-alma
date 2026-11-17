@@ -3,16 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cera del Alma | Velas Artesanales en Bogotá</title>
+    <title>Cera del Alma | Velas Artesanales y Colección Navideña en Bogotá</title>
+    
+    <!-- Icono de la pestaña (Favicon) -->
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🕯️</text></svg>">
-    <!-- Metadatos para vista previa en WhatsApp y Redes Sociales (Open Graph) -->
+
+    <!-- Metadatos para vista previa en WhatsApp y Redes Sociales (Open Graph - Imagen Navideña) -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Cera del Alma | Velas Artesanales en Bogotá">
-    <meta property="og:description" content="Velas artesanales 100% ecológicas hechas a mano en Bogotá. Diseños únicos para iluminar tu hogar y eventos especiales.">
-    <meta property="og:image" content="https://cera-del-alma.vercel.app/img/vela1.jpg.jpeg">
+    <meta property="og:title" content="Cera del Alma | Colección Navideña & Velas Artesanales 🎄🕯️">
+    <meta property="og:description" content="Enciende la magia de la Navidad y el 7 de Velitas. Velas artesanales 100% ecológicas hechas a mano en Bogotá. ¡Pide las tuyas o cotiza al por mayor!">
+    <meta property="og:image" content="https://cera-del-alma.vercel.app/img/vela14.jpg.jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:url" content="https://cera-del-alma.vercel.app">
+
     <!-- Tailwind CSS desde CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Configuración de colores personalizados de la marca -->
@@ -35,6 +39,8 @@
                         },
                         cream: '#fcfaf7',
                         clay: '#d9a07a',
+                        xmasRed: '#991b1b',
+                        xmasGreen: '#14532d',
                     },
                     fontFamily: {
                         serif: ['Playfair Display', 'Georgia', 'serif'],
@@ -65,14 +71,15 @@
 
         /* FONDO MÁGICO GLOBAL Y DESTELLOS EN TODA LA PÁGINA */
         body {
-            background-image: radial-gradient(rgba(217, 165, 117, 0.15) 1px, transparent 1px);
+            background-image: radial-gradient(rgba(217, 165, 117, 0.18) 1px, transparent 1px), radial-gradient(rgba(153, 27, 27, 0.06) 1px, transparent 1px);
             background-size: 32px 32px;
+            background-position: 0 0, 16px 16px;
         }
 
         /* ANIMACIÓN DE TÍTULOS Y TEXTOS DORADOS */
         @keyframes goldGlow {
-            0%, 100% { text-shadow: 0 0 10px rgba(217, 165, 117, 0.3), 0 0 20px rgba(194, 137, 82, 0.2); }
-            50% { text-shadow: 0 0 18px rgba(217, 165, 117, 0.7), 0 0 32px rgba(194, 137, 82, 0.5); }
+            0%, 100% { text-shadow: 0 0 10px rgba(217, 165, 117, 0.35), 0 0 20px rgba(194, 137, 82, 0.25); }
+            50% { text-shadow: 0 0 18px rgba(251, 191, 36, 0.75), 0 0 32px rgba(217, 119, 6, 0.55); }
         }
 
         .gold-glow-text {
@@ -81,8 +88,8 @@
 
         /* DESTELLOS GIRATORIOS FLOTANTES */
         @keyframes sparkleTwinkle {
-            0%, 100% { opacity: 0.3; transform: scale(0.85) rotate(0deg); }
-            50% { opacity: 1; transform: scale(1.25) rotate(180deg); filter: drop-shadow(0 0 8px #d1a575); }
+            0%, 100% { opacity: 0.35; transform: scale(0.85) rotate(0deg); }
+            50% { opacity: 1; transform: scale(1.25) rotate(180deg); filter: drop-shadow(0 0 8px #f59e0b); }
         }
 
         .sparkle-icon {
@@ -94,33 +101,75 @@
             transition: all 0.4s ease;
         }
         .card-sparkle-glow:hover {
-            box-shadow: 0 12px 30px -5px rgba(209, 165, 117, 0.35), 0 0 15px rgba(222, 192, 155, 0.25);
-            border-color: #d1a575;
+            box-shadow: 0 12px 30px -5px rgba(209, 165, 117, 0.4), 0 0 15px rgba(185, 28, 28, 0.15);
+            border-color: #d97706;
         }
 
         .gold-border-glow {
-            box-shadow: 0 0 25px -5px rgba(217, 119, 6, 0.4), inset 0 0 15px rgba(251, 191, 36, 0.15);
+            box-shadow: 0 0 25px -5px rgba(217, 119, 6, 0.45), inset 0 0 15px rgba(251, 191, 36, 0.2);
         }
+
+        /* EFECTO NIEVE SUTIL NAVIDEÑA */
+        .snowflake {
+            position: fixed;
+            top: -10px;
+            color: #fbbf24;
+            font-size: 1em;
+            user-select: none;
+            z-index: 45;
+            pointer-events: none;
+            animation-name: snowflakes-fall, snowflakes-shake;
+            animation-duration: 12s, 3s;
+            animation-timing-function: linear, ease-in-out;
+            animation-iteration-count: infinite, infinite;
+            opacity: 0.45;
+        }
+        @keyframes snowflakes-fall {
+            0% { top: -10%; }
+            100% { top: 100%; }
+        }
+        @keyframes snowflakes-shake {
+            0%, 100% { transform: translateX(0px); }
+            50% { transform: translateX(35px); }
+        }
+        .snowflake:nth-of-type(1) { left: 8%; animation-delay: 0s, 0s; }
+        .snowflake:nth-of-type(2) { left: 22%; animation-delay: 4s, 1s; color: #dc2626; opacity: 0.25; }
+        .snowflake:nth-of-type(3) { left: 45%; animation-delay: 2s, 2s; }
+        .snowflake:nth-of-type(4) { left: 68%; animation-delay: 6s, 0.5s; color: #16a34a; opacity: 0.25; }
+        .snowflake:nth-of-type(5) { left: 85%; animation-delay: 1s, 1.5s; }
+        .snowflake:nth-of-type(6) { left: 94%; animation-delay: 7s, 2.5s; }
     </style>
 </head>
 <body class="bg-cream font-sans text-brand-900 antialiased selection:bg-brand-200 custom-scrollbar relative">
+
+    <!-- MÚSICA DE FONDO RELAJANTE -->
     <audio id="bg-music" loop preload="auto">
-    <source src="audio/musica_relajante.mp3" type="audio/mpeg">
-</audio>
+        <source src="audio/musica_relajante.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- DESTELLOS Y COPOS NAVIDEÑOS FLOTANTES -->
+    <div aria-hidden="true">
+        <div class="snowflake">❄</div>
+        <div class="snowflake">✨</div>
+        <div class="snowflake">❅</div>
+        <div class="snowflake">✨</div>
+        <div class="snowflake">❄</div>
+        <div class="snowflake">✦</div>
+    </div>
 
     <!-- ANUNCIO FLOTANTE DE BIENVENIDA / TEMPORADA NAVIDEÑA Y 7 DE VELITAS -->
-    <div id="welcome-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-md transition-opacity duration-500">
-        <div class="relative bg-gradient-to-br from-stone-900 via-stone-950 to-red-950 text-white rounded-3xl p-6 sm:p-8 max-w-md w-full border-2 border-amber-400/60 shadow-2xl gold-border-glow text-center space-y-5 overflow-hidden">
+    <div id="welcome-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md transition-opacity duration-500">
+        <div class="relative bg-gradient-to-br from-red-950 via-stone-950 to-emerald-950 text-white rounded-3xl p-6 sm:p-8 max-w-md w-full border-2 border-amber-400/70 shadow-2xl gold-border-glow text-center space-y-5 overflow-hidden">
             <div class="absolute -top-10 -left-10 w-32 h-32 bg-amber-500/20 rounded-full blur-2xl pointer-events-none"></div>
-            <div class="absolute -bottom-10 -right-10 w-32 h-32 bg-red-600/20 rounded-full blur-2xl pointer-events-none"></div>
+            <div class="absolute -bottom-10 -right-10 w-32 h-32 bg-red-600/30 rounded-full blur-2xl pointer-events-none"></div>
             
             <button onclick="closeWelcomeModal()" class="absolute top-4 right-4 text-stone-400 hover:text-amber-300 p-1.5 transition-colors">
                 <i data-lucide="x" class="w-6 h-6"></i>
             </button>
 
-            <div class="inline-flex items-center gap-2 bg-gradient-to-r from-amber-500/20 via-amber-400/30 to-amber-500/20 border border-amber-400/50 px-4 py-1.5 rounded-full text-xs font-bold text-amber-200">
+            <div class="inline-flex items-center gap-2 bg-gradient-to-r from-red-600/30 via-amber-400/30 to-emerald-600/30 border border-amber-400/60 px-4 py-1.5 rounded-full text-xs font-bold text-amber-200">
                 <i data-lucide="sparkles" class="w-4 h-4 text-amber-300 sparkle-icon"></i>
-                <span>¡Bienvenidos a Cera del Alma!</span>
+                <span>🎄 ¡Especial Navidad en Cera del Alma! 🎄</span>
                 <i data-lucide="sparkles" class="w-4 h-4 text-amber-300 sparkle-icon"></i>
             </div>
 
@@ -128,142 +177,143 @@
                 <h3 class="font-serif text-2xl sm:text-3xl font-extrabold gold-glow-text bg-gradient-to-r from-amber-200 via-yellow-100 to-amber-400 bg-clip-text text-transparent">
                     Navidad & Noche de las Velitas 🕯️✨
                 </h3>
-                <p class="text-xs sm:text-sm text-stone-300 leading-relaxed">
-                    Ilumina tus tradiciones con nuestras velas artesanales hechas a mano en Bogotá. ¡Ya abrimos preventa para la Colección del 7 de Diciembre y Navidad al por mayor!
+                <p class="text-xs sm:text-sm text-stone-200 leading-relaxed">
+                    Ilumina tus tradiciones con nuestras velas artesanales hechas a mano en Bogotá. ¡Conoce nuestro nuevo <strong>Papá Noel Azul</strong> y los paquetes especiales de 10 velas!
                 </p>
             </div>
 
-            <div class="w-full h-44 rounded-2xl overflow-hidden border border-amber-400/30 bg-stone-900 relative flex items-center justify-center">
-                <img src="img/vela22.jpg.jpeg" alt="Vela Especial 7 de Velitas" class="w-full h-full object-cover" onerror="this.src='img/vela14.jpg.jpeg'">
+            <div class="w-full h-44 rounded-2xl overflow-hidden border border-amber-400/40 bg-stone-900 relative flex items-center justify-center">
+                <img src="img/vela24.jpg.jpeg" alt="Vela Especial Navidad" class="w-full h-full object-cover" onerror="this.src='img/vela14.jpg.jpeg'">
                 <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end justify-center pb-2">
                     <span class="text-[11px] font-bold text-amber-200 flex items-center gap-1">
-                        ✨ Edición 7 de Diciembre & Navidad (Paquetes x10)
+                        🎅 Colección Navideña & 7 de Diciembre
                     </span>
                 </div>
             </div>
 
             <div class="pt-1 flex flex-col gap-2">
                 <a href="#navidad" onclick="closeWelcomeModal()" class="w-full bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500 hover:from-yellow-300 hover:to-amber-400 text-stone-950 font-black py-3 rounded-xl shadow-lg transition-all text-xs uppercase tracking-wider flex items-center justify-center gap-2">
-                    <i data-lucide="flame" class="w-4 h-4 text-stone-950"></i> Ver Colección 7 de Velitas
+                    <i data-lucide="flame" class="w-4 h-4 text-stone-950"></i> Ver Colección Navideña & Velitas
                 </a>
-                <button onclick="closeWelcomeModal()" class="text-xs text-stone-400 hover:text-amber-200 transition-colors pt-1 underline font-medium">
+                <button onclick="closeWelcomeModal()" class="text-xs text-stone-300 hover:text-amber-200 transition-colors pt-1 underline font-medium">
                     Explorar la tienda
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- Banner de Envíos Exclusivos -->
-    <div class="bg-brand-800 text-brand-50 text-xs py-2 px-4 text-center font-medium flex items-center justify-center gap-2 shadow-sm">
+    <!-- Banner Superior Navideño -->
+    <div class="bg-gradient-to-r from-red-900 via-brand-800 to-emerald-900 text-amber-50 text-xs py-2.5 px-4 text-center font-medium flex items-center justify-center gap-2 shadow-sm border-b border-amber-500/30">
         <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-300 sparkle-icon"></i>
-        <span>Envíos exclusivos en <strong>Bogotá, Colombia</strong>. ¡Precios especiales al por mayor (+12 uds)!</span>
+        <span>🎄 <strong>Temporada Navideña:</strong> Envíos en <strong>Bogotá</strong> • ¡Precios especiales al por mayor (+12 uds)! 🎅</span>
         <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-300 sparkle-icon"></i>
     </div>
 
     <!-- Navegación -->
-    <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-brand-200/70 shadow-sm">
+    <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-red-200/70 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
             <a href="#" class="flex items-center gap-3 group">
-                <div class="w-10 h-10 rounded-full bg-brand-100 flex items-center justify-center text-brand-700 group-hover:bg-brand-200 transition-colors relative">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-red-100 to-amber-100 border border-amber-300 flex items-center justify-center text-red-800 group-hover:scale-105 transition-transform relative">
                     <i data-lucide="flame" class="w-6 h-6"></i>
                     <i data-lucide="sparkle" class="w-3 h-3 text-amber-500 absolute -top-1 -right-1 sparkle-icon"></i>
                 </div>
                 <div>
                     <span class="font-serif text-2xl font-bold tracking-tight text-brand-900 block leading-none">Cera del Alma</span>
-                    <span class="text-[10px] tracking-widest text-brand-600 uppercase font-medium flex items-center gap-1">
-                        Luz, aroma y armonía ✨
+                    <span class="text-[10px] tracking-widest text-red-700 uppercase font-bold flex items-center gap-1">
+                        Edición Navidad & Luz ✨
                     </span>
                 </div>
             </a>
 
             <!-- Enlaces de navegación -->
             <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-brand-800">
-                <a href="#catalogo" class="hover:text-brand-600 transition-colors flex items-center gap-1">Catálogo</a>
-                <a href="#estudio-creativo" class="hover:text-brand-600 transition-colors">Personalizador</a>
-                <a href="#navidad" class="hover:text-brand-600 transition-colors flex items-center gap-1 text-amber-700 font-bold"><i data-lucide="flame" class="w-4 h-4 text-amber-600 animate-pulse"></i> 7 de Velitas</a>
-                <a href="#mayoreo" class="hover:text-brand-600 transition-colors">Precios por Mayor</a>
-                <a href="https://wa.me/573214291422?text=Hola%2C%20quisiera%20recibir%20informaci%C3%B3n%20sobre%20las%20velas%20de%20Cera%20del%20Alma" target="_blank" class="hover:text-brand-600 transition-colors">Contacto</a>
+                <a href="#catalogo" class="hover:text-red-700 transition-colors flex items-center gap-1">Catálogo</a>
+                <a href="#estudio-creativo" class="hover:text-red-700 transition-colors">Personalizador</a>
+                <a href="#navidad" class="hover:text-red-700 transition-colors flex items-center gap-1 text-red-700 font-bold"><i data-lucide="flame" class="w-4 h-4 text-amber-600 animate-pulse"></i> Navidad & Velitas</a>
+                <a href="#mayoreo" class="hover:text-red-700 transition-colors">Precios por Mayor</a>
+                <a href="https://wa.me/573214291422?text=Hola%2C%20quisiera%20recibir%20informaci%C3%B3n%20sobre%20las%20velas%20navide%C3%B1as%20de%20Cera%20del%20Alma" target="_blank" class="hover:text-red-700 transition-colors">Contacto</a>
             </nav>
 
-            <button onclick="toggleCart()" class="relative p-2 text-brand-800 hover:text-brand-600 transition-colors">
+            <button onclick="toggleCart()" class="relative p-2 text-brand-800 hover:text-red-700 transition-colors">
                 <i data-lucide="shopping-bag" class="w-6 h-6"></i>
-                <span id="cart-count" class="absolute -top-1 -right-1 bg-brand-600 text-white text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow-md">0</span>
+                <span id="cart-count" class="absolute -top-1 -right-1 bg-red-700 text-white text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow-md">0</span>
             </button>
         </div>
     </header>
 
-    <!-- HERO SECTION CON DESTELLOS FLOTANTES -->
-    <section class="relative bg-gradient-to-br from-amber-50/90 via-amber-100/50 to-stone-100 py-16 lg:py-24 overflow-hidden border-b border-brand-200/50">
+    <!-- HERO SECTION CON AMBIENTE NAVIDEÑO -->
+    <section class="relative bg-gradient-to-br from-red-50/80 via-amber-50/90 to-emerald-50/60 py-16 lg:py-24 overflow-hidden border-b border-amber-200/70">
         <div class="absolute top-12 left-10 sparkle-icon text-amber-500/80 pointer-events-none">
             <i data-lucide="sparkles" class="w-8 h-8"></i>
         </div>
-        <div class="absolute top-1/3 right-12 sparkle-icon text-amber-600/70 pointer-events-none" style="animation-delay: 1.5s;">
+        <div class="absolute top-1/3 right-12 sparkle-icon text-red-600/60 pointer-events-none" style="animation-delay: 1.5s;">
             <i data-lucide="sparkle" class="w-6 h-6"></i>
         </div>
-        <div class="absolute bottom-10 left-1/4 sparkle-icon text-amber-400/80 pointer-events-none" style="animation-delay: 0.8s;">
+        <div class="absolute bottom-10 left-1/4 sparkle-icon text-emerald-600/60 pointer-events-none" style="animation-delay: 0.8s;">
             <i data-lucide="star" class="w-5 h-5"></i>
         </div>
 
-        <div class="absolute top-0 left-1/4 w-96 h-96 bg-amber-200/40 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="absolute bottom-0 right-1/4 w-80 h-80 bg-amber-300/30 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute top-0 left-1/4 w-96 h-96 bg-red-200/30 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 right-1/4 w-80 h-80 bg-emerald-200/30 rounded-full blur-3xl pointer-events-none"></div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
                 
                 <div class="lg:col-span-7 text-center lg:text-left space-y-6">
-                    <div class="inline-flex items-center gap-2 bg-amber-100/90 border border-amber-300 px-4 py-1.5 rounded-full text-xs font-semibold text-amber-900 shadow-sm">
+                    <div class="inline-flex items-center gap-2 bg-red-100/90 border border-red-300 px-4 py-1.5 rounded-full text-xs font-bold text-red-900 shadow-sm">
                         <i data-lucide="sparkles" class="w-4 h-4 text-amber-600 sparkle-icon"></i>
-                        <span>🕯️ Hechas a Mano en Bogotá</span>
+                        <span>🎄 Colección Navideña Hecha a Mano en Bogotá 🕯️</span>
                     </div>
 
                     <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-stone-900 leading-tight tracking-tight font-serif gold-glow-text">
-                        Ilumina tus espacios con <span class="bg-gradient-to-r from-amber-700 via-amber-800 to-amber-900 bg-clip-text text-transparent">alma, luz y aroma.</span> ✨
+                        Enciende la magia de la <span class="bg-gradient-to-r from-red-700 via-amber-700 to-emerald-800 bg-clip-text text-transparent">Navidad con alma y luz.</span> ✨
                     </h1>
 
-                    <p class="text-stone-600 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 font-normal leading-relaxed">
-                        Cada vela es vertida a mano con dedicación y las mejores esencias. Diseña tu propia figura personalizada para regalar o explora nuestro catálogo exclusivo.
+                    <p class="text-stone-700 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 font-normal leading-relaxed">
+                        Cada vela es vertida a mano con dedicación y aromas festivos. Descubre nuestros diseños navideños, paquetes de 10 velas para el 7 de diciembre o personaliza tu figura ideal.
                     </p>
 
                     <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
-                        <a href="#estudio-creativo" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-r from-amber-800 via-amber-900 to-stone-900 hover:from-amber-900 hover:to-stone-950 text-white font-bold px-8 py-4 rounded-xl shadow-lg hover:shadow-2xl hover:-translate-y-0.5 transition-all duration-300 text-sm border border-amber-500/30">
+                        <a href="#catalogo" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-r from-red-800 via-red-900 to-stone-900 hover:from-red-900 hover:to-stone-950 text-white font-bold px-8 py-4 rounded-xl shadow-lg hover:shadow-2xl hover:-translate-y-0.5 transition-all duration-300 text-sm border border-amber-400/40">
                             <i data-lucide="sparkles" class="w-5 h-5 text-amber-300 sparkle-icon"></i>
-                            Personalizar mi Vela
+                            Explorar Catálogo Navideño
                         </a>
                         
-                        <a href="#catalogo" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/90 hover:bg-white text-stone-800 font-semibold px-7 py-4 rounded-xl border border-amber-300 hover:border-amber-500 shadow-sm hover:shadow transition-all text-sm">
-                            Ver Catálogo Completo
+                        <a href="#estudio-creativo" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/95 hover:bg-white text-stone-800 font-semibold px-7 py-4 rounded-xl border border-amber-300 hover:border-red-500 shadow-sm hover:shadow transition-all text-sm">
+                            Personalizar mi Vela
                         </a>
                     </div>
 
-                    <div class="pt-4 flex items-center justify-center lg:justify-start gap-6 text-xs text-stone-600 font-medium border-t border-amber-200/80 mt-6">
+                    <div class="pt-4 flex items-center justify-center lg:justify-start gap-6 text-xs text-stone-600 font-medium border-t border-red-200/80 mt-6">
                         <div class="flex items-center gap-1.5">
-                            <span class="text-amber-700 font-bold">✨ Trabajo Artesanal</span>
+                            <span class="text-red-800 font-bold">🎄 Edición Limitada</span>
                         </div>
                         <div class="w-1 h-1 bg-amber-400 rounded-full"></div>
                         <div>📦 Envíos en Bogotá</div>
                         <div class="w-1 h-1 bg-amber-400 rounded-full"></div>
-                        <div>💖 Hecho con Amor</div>
+                        <div>🎁 Regalos y Eventos</div>
                     </div>
                 </div>
 
+                <!-- Destacado Hero: Papá Noel Azul (Vela 24) -->
                 <div class="lg:col-span-5 relative flex justify-center">
                     <div class="relative w-full max-w-sm">
-                        <div class="absolute -inset-1 bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 rounded-3xl blur-lg opacity-40 animate-pulse"></div>
-                        <div class="relative bg-stone-900/95 p-4 rounded-3xl border border-amber-300/40 shadow-2xl backdrop-blur-sm overflow-hidden">
-                            <div class="absolute top-6 left-6 z-10 bg-white/95 backdrop-blur-md px-3 py-1 rounded-full border border-amber-300 text-[11px] font-bold text-stone-800 shadow flex items-center gap-1">
-                                <i data-lucide="sparkles" class="w-3 h-3 text-amber-600"></i>
-                                <span>Cera del Alma</span>
+                        <div class="absolute -inset-1 bg-gradient-to-r from-red-500 via-amber-400 to-emerald-500 rounded-3xl blur-lg opacity-45 animate-pulse"></div>
+                        <div class="relative bg-stone-900/95 p-4 rounded-3xl border border-amber-300/50 shadow-2xl backdrop-blur-sm overflow-hidden">
+                            <div class="absolute top-6 left-6 z-10 bg-red-700 text-white px-3 py-1 rounded-full border border-amber-300 text-[11px] font-bold shadow flex items-center gap-1">
+                                <i data-lucide="sparkles" class="w-3 h-3 text-amber-200"></i>
+                                <span>¡Nuevo Navidad!</span>
                             </div>
 
-                            <div class="w-full h-80 rounded-2xl overflow-hidden bg-stone-950 flex items-center justify-center p-4">
-                                <img src="img/vela9.jpg.jpeg" alt="Vela Artesanal Cera del Alma" class="max-h-full object-contain transform hover:scale-105 transition duration-700">
+                            <div class="w-full h-80 rounded-2xl overflow-hidden bg-stone-950 flex items-center justify-center p-4 cursor-pointer" onclick="openImageModal('img/vela24.jpg.jpeg', 'Vela Papá Noel Azul Navideño')">
+                                <img src="img/vela24.jpg.jpeg" alt="Vela Papá Noel Azul Navideño" class="max-h-full object-contain transform hover:scale-105 transition duration-700" onerror="this.src='img/vela14.jpg.jpeg'">
                             </div>
 
                             <div class="mt-4 p-2 flex items-center justify-between">
                                 <div>
-                                    <h3 class="text-white font-serif font-bold text-base">Vela de Frasco Premium</h3>
+                                    <h3 class="text-white font-serif font-bold text-base">Papá Noel Azul Navideño</h3>
                                     <p class="text-amber-300/90 text-xs flex items-center gap-1">
-                                        <span>Elaborada a mano en Bogotá</span> ✨
+                                        <span>Edición Especial de Temporada</span> ❄️
                                     </p>
                                 </div>
                                 <span class="bg-amber-100 text-amber-900 font-bold px-3 py-1 rounded-lg text-xs shadow-sm">
@@ -278,97 +328,97 @@
         </div>
     </section>
 
-    <!-- SECCIÓN: NOVEDADES Y TENDENCIAS DE TEMPORADA -->
+    <!-- SECCIÓN: NOVEDADES NAVIDEÑAS Y TENDENCIAS -->
     <section id="novedades" class="py-12 bg-gradient-to-b from-amber-50/70 via-white to-cream border-b border-brand-200/60 relative">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
                 <div>
-                    <div class="inline-flex items-center gap-1.5 bg-amber-100 border border-amber-300/80 text-amber-900 px-3.5 py-1 rounded-full text-xs font-bold tracking-wide mb-2 shadow-sm">
+                    <div class="inline-flex items-center gap-1.5 bg-red-100 border border-red-300/80 text-red-900 px-3.5 py-1 rounded-full text-xs font-bold tracking-wide mb-2 shadow-sm">
                         <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-600 sparkle-icon"></i>
-                        <span>¡Lo Último en el Taller!</span>
+                        <span>¡Recién Salidos del Taller!</span>
                     </div>
                     <h2 class="font-serif text-3xl sm:text-4xl font-extrabold text-brand-900 gold-glow-text">
-                        Nuevos Modelos de Temporada ✨
+                        Destacados de Navidad & Temporada 🎄✨
                     </h2>
                     <p class="text-stone-600 text-sm mt-1">
-                        Diseños recién moldeados y listos para enviar hoy mismo en Bogotá.
+                        Diseños festivos listos para decorar tu mesa navideña o regalar en Bogotá.
                     </p>
                 </div>
-                <a href="#catalogo" class="inline-flex items-center gap-1 text-sm font-bold text-amber-800 hover:text-amber-900 transition-colors group">
-                    <span>Ver catálogo completo</span>
+                <a href="#catalogo" class="inline-flex items-center gap-1 text-sm font-bold text-red-800 hover:text-red-900 transition-colors group">
+                    <span>Ver todas las categorías</span>
                     <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
                 </a>
             </div>
 
-            <!-- Contenedor de Tarjetas de Novedades -->
+            <!-- Contenedor de Tarjetas Destacadas -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 
-                <!-- Tarjeta 1: Vela Recuerdo Ángel Celestial -->
-                <div class="bg-white rounded-2xl p-4 shadow-lg border border-amber-200/90 card-sparkle-glow relative flex flex-col justify-between group">
-                    <div class="absolute top-3 right-3 z-10 bg-amber-500 text-white text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full shadow-md animate-pulse flex items-center gap-1">
-                        <i data-lucide="sparkles" class="w-3 h-3"></i> ¡Nuevo!
+                <!-- Tarjeta 1: Vela Papá Noel Azul (Vela 24) -->
+                <div class="bg-white rounded-2xl p-4 shadow-lg border border-sky-200/90 card-sparkle-glow relative flex flex-col justify-between group">
+                    <div class="absolute top-3 right-3 z-10 bg-sky-600 text-white text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full shadow-md animate-pulse flex items-center gap-1">
+                        <i data-lucide="sparkles" class="w-3 h-3"></i> ¡Nuevo Azul! ❄️
+                    </div>
+                    <div>
+                        <div class="aspect-square w-full rounded-xl overflow-hidden bg-stone-900 mb-4 relative cursor-pointer" onclick="openImageModal('img/vela24.jpg.jpeg', 'Vela Papá Noel Azul Navideño')">
+                            <img src="img/vela24.jpg.jpeg" alt="Vela Papá Noel Azul Navideño" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" onerror="this.src='img/vela14.jpg.jpeg'">
+                        </div>
+                        <h3 class="font-serif font-bold text-lg text-stone-900">Vela Papá Noel Azul Navideño</h3>
+                        <p class="text-xs text-stone-500 mt-1 line-clamp-2">Edición invernal exclusiva en tono azul con detalles blancos y aroma navideño. Ideal para centros de mesa y regalos.</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-stone-100 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs text-stone-400 block font-medium">Precio Detalle</span>
+                            <span class="text-base font-extrabold text-amber-900">$15.000</span>
+                        </div>
+                        <button onclick="addToCart(24)" class="bg-red-800 hover:bg-red-900 text-white p-2.5 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-md transition-all active:scale-95">
+                            <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                            <span>Pedir Ahora</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 2: Vela Papá Noel Navideño Clásico (Vela 14) -->
+                <div class="bg-white rounded-2xl p-4 shadow-lg border border-red-200/90 card-sparkle-glow relative flex flex-col justify-between group">
+                    <div class="absolute top-3 right-3 z-10 bg-red-600 text-white text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full shadow-md flex items-center gap-1">
+                        Clásico Navidad 🎅
+                    </div>
+                    <div>
+                        <div class="aspect-square w-full rounded-xl overflow-hidden bg-stone-900 mb-4 relative cursor-pointer" onclick="openImageModal('img/vela14.jpg.jpeg', 'Vela Papá Noel Navideño')">
+                            <img src="img/vela14.jpg.jpeg" alt="Vela Papá Noel Navideño" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <h3 class="font-serif font-bold text-lg text-stone-900">Vela Papá Noel Navideño</h3>
+                        <p class="text-xs text-stone-500 mt-1 line-clamp-2">El tradicional Papá Noel esculpido a mano con acabado brillante y fragancia acogedora a canela y vainilla.</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-stone-100 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs text-stone-400 block font-medium">Precio Detalle</span>
+                            <span class="text-base font-extrabold text-amber-900">$15.000</span>
+                        </div>
+                        <button onclick="addToCart(14)" class="bg-red-800 hover:bg-red-900 text-white p-2.5 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-md transition-all active:scale-95">
+                            <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                            <span>Pedir Ahora</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 3: Vela Recuerdo Ángel Celestial (Vela 19) -->
+                <div class="bg-white rounded-2xl p-4 shadow-lg border border-amber-200/90 card-sparkle-glow relative flex flex-col justify-between group sm:col-span-2 lg:col-span-1">
+                    <div class="absolute top-3 right-3 z-10 bg-emerald-700 text-white text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full shadow-md flex items-center gap-1">
+                        Novena & Regalos ✨
                     </div>
                     <div>
                         <div class="aspect-square w-full rounded-xl overflow-hidden bg-stone-100 mb-4 relative cursor-pointer" onclick="openImageModal('img/vela19.jpg.jpeg', 'Vela Recuerdo Ángel Celestial')">
                             <img src="img/vela19.jpg.jpeg" alt="Vela Recuerdo Ángel Celestial" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                         </div>
                         <h3 class="font-serif font-bold text-lg text-stone-900">Vela Recuerdo Ángel Celestial</h3>
-                        <p class="text-xs text-stone-500 mt-1 line-clamp-2">El recuerdo perfecto para tus eventos especiales. Figura de ángel artesanal en frasco de cristal, personalizada y lista para regalar.</p>
+                        <p class="text-xs text-stone-500 mt-1 line-clamp-2">El detalle ideal para novenas navideñas, primeras comuniones y eventos especiales. En frasco de cristal listo para regalar.</p>
                     </div>
                     <div class="mt-4 pt-3 border-t border-stone-100 flex items-center justify-between">
                         <div>
                             <span class="text-xs text-stone-400 block font-medium">Precio Detalle</span>
                             <span class="text-base font-extrabold text-amber-900">$18.000</span>
                         </div>
-                        <button onclick="addToCart(19)" class="bg-amber-800 hover:bg-amber-900 text-white p-2.5 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-md transition-all active:scale-95">
-                            <i data-lucide="shopping-bag" class="w-4 h-4"></i>
-                            <span>Pedir Ahora</span>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Tarjeta 2: Vela Ramo de Tulipanes -->
-                <div class="bg-white rounded-2xl p-4 shadow-lg border border-amber-200/90 card-sparkle-glow relative flex flex-col justify-between group">
-                    <div class="absolute top-3 right-3 z-10 bg-rose-600 text-white text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full shadow-md flex items-center gap-1">
-                        Tendencia 🌹
-                    </div>
-                    <div>
-                        <div class="aspect-square w-full rounded-xl overflow-hidden bg-stone-100 mb-4 relative cursor-pointer" onclick="openImageModal('img/vela20.jpg.jpeg', 'Vela Ramo de Tulipanes')">
-                            <img src="img/vela20.jpg.jpeg" alt="Vela Ramo de Tulipanes" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                        </div>
-                        <h3 class="font-serif font-bold text-lg text-stone-900">Vela Ramo de Tulipanes</h3>
-                        <p class="text-xs text-stone-500 mt-1 line-clamp-2">Arreglo floral escultural elaborado a mano con delicadas capas de cera y suaves notas aromáticas.</p>
-                    </div>
-                    <div class="mt-4 pt-3 border-t border-stone-100 flex items-center justify-between">
-                        <div>
-                            <span class="text-xs text-stone-400 block font-medium">Precio Exclusivo</span>
-                            <span class="text-base font-extrabold text-amber-900">$15.000</span>
-                        </div>
-                        <button onclick="addToCart(20)" class="bg-amber-800 hover:bg-amber-900 text-white p-2.5 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-md transition-all active:scale-95">
-                            <i data-lucide="shopping-bag" class="w-4 h-4"></i>
-                            <span>Pedir Ahora</span>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Tarjeta 3: Vela Ángel Durmiente -->
-                <div class="bg-white rounded-2xl p-4 shadow-lg border border-amber-200/90 card-sparkle-glow relative flex flex-col justify-between group sm:col-span-2 lg:col-span-1">
-                    <div class="absolute top-3 right-3 z-10 bg-emerald-600 text-white text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full shadow-md flex items-center gap-1">
-                        Más Pedido 🌿
-                    </div>
-                    <div>
-                        <div class="aspect-square w-full rounded-xl overflow-hidden bg-stone-100 mb-4 relative cursor-pointer" onclick="openImageModal('img/vela21.jpg.jpeg', 'Vela Ángel Durmiente')">
-                            <img src="img/vela21.jpg.jpeg" alt="Vela Ángel Durmiente" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                        </div>
-                        <h3 class="font-serif font-bold text-lg text-stone-900">Vela Ángel Durmiente</h3>
-                        <p class="text-xs text-stone-500 mt-1 line-clamp-2">Pieza artística moldeada en cera de soya con acabado suave, perfecta para ambientes serenos y espirituales.</p>
-                    </div>
-                    <div class="mt-4 pt-3 border-t border-stone-100 flex items-center justify-between">
-                        <div>
-                            <span class="text-xs text-stone-400 block font-medium">Precio Detalle</span>
-                            <span class="text-base font-extrabold text-amber-900">$18.000</span>
-                        </div>
-                        <button onclick="addToCart(21)" class="bg-amber-800 hover:bg-amber-900 text-white p-2.5 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-md transition-all active:scale-95">
+                        <button onclick="addToCart(19)" class="bg-red-800 hover:bg-red-900 text-white p-2.5 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-md transition-all active:scale-95">
                             <i data-lucide="shopping-bag" class="w-4 h-4"></i>
                             <span>Pedir Ahora</span>
                         </button>
@@ -379,27 +429,61 @@
         </div>
     </section>
 
-    <!-- CATÁLOGO DE PRODUCTOS -->
+    <!-- CATÁLOGO DE PRODUCTOS ORGANIZADO POR SECCIONES / PESTAÑAS -->
     <section id="catalogo" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         <div class="absolute top-10 left-5 sparkle-icon text-amber-400 pointer-events-none">
             <i data-lucide="sparkle" class="w-5 h-5"></i>
         </div>
-        <div class="absolute top-1/2 right-4 sparkle-icon text-amber-500 pointer-events-none" style="animation-delay: 1.8s;">
+        <div class="absolute top-1/2 right-4 sparkle-icon text-red-500 pointer-events-none" style="animation-delay: 1.8s;">
             <i data-lucide="sparkles" class="w-6 h-6"></i>
         </div>
 
-        <div class="text-center max-w-2xl mx-auto mb-12">
-            <div class="inline-flex items-center gap-1 text-amber-700 text-xs font-bold tracking-widest uppercase mb-1">
+        <div class="text-center max-w-2xl mx-auto mb-8">
+            <div class="inline-flex items-center gap-1 text-red-800 text-xs font-bold tracking-widest uppercase mb-1">
                 <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-500 sparkle-icon"></i>
-                <span>Colección Exclusiva</span>
+                <span>Colección Organizada</span>
                 <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-500 sparkle-icon"></i>
             </div>
             <h2 class="font-serif text-3xl sm:text-4xl font-bold text-brand-900 gold-glow-text mb-3">Nuestras Creaciones</h2>
-            <p class="text-brand-700 text-sm sm:text-base">Elige entre nuestros diseños listos para entregar en Bogotá o solicita precio por mayor para tus eventos.</p>
+            <p class="text-brand-700 text-sm sm:text-base">Selecciona una categoría para explorar los diseños sin saturar tu pantalla, o despliega el catálogo completo.</p>
+        </div>
+
+        <!-- Selector de Categorías (Pestañas / Desplegable) -->
+        <div class="mb-10">
+            <!-- Vista Móvil: Selector Desplegable -->
+            <div class="sm:hidden max-w-xs mx-auto mb-4">
+                <label for="mobile-category-select" class="block text-xs font-bold text-brand-800 uppercase mb-1.5 text-center">Filtrar por sección:</label>
+                <select id="mobile-category-select" onchange="filterProducts(this.value)" class="w-full bg-white border-2 border-amber-400 rounded-xl p-3 text-sm font-bold text-brand-900 shadow-sm focus:outline-none">
+                    <option value="Navidad">🎄 Navidad & 7 de Velitas</option>
+                    <option value="Mascotas">🐶 Perritos & Mascotas</option>
+                    <option value="Especiales">✨ Ángeles, Recordatorios & Kits</option>
+                    <option value="Flores">🌹 Flores, Suculentas & Detalles</option>
+                    <option value="Todas">📦 Ver Todo el Catálogo (24)</option>
+                </select>
+            </div>
+
+            <!-- Vista Escritorio: Botones de Pestañas por Sección -->
+            <div class="hidden sm:flex flex-wrap items-center justify-center gap-3" id="category-tabs">
+                <button onclick="filterProducts('Navidad')" data-cat="Navidad" class="cat-tab-btn px-5 py-2.5 rounded-full text-xs font-bold transition-all shadow-md bg-gradient-to-r from-red-800 to-red-900 text-white border border-amber-400">
+                    🎄 Navidad & 7 de Velitas
+                </button>
+                <button onclick="filterProducts('Mascotas')" data-cat="Mascotas" class="cat-tab-btn px-5 py-2.5 rounded-full text-xs font-bold transition-all bg-white text-brand-800 border border-brand-200 hover:border-amber-400">
+                    🐶 Perritos & Mascotas
+                </button>
+                <button onclick="filterProducts('Especiales')" data-cat="Especiales" class="cat-tab-btn px-5 py-2.5 rounded-full text-xs font-bold transition-all bg-white text-brand-800 border border-brand-200 hover:border-amber-400">
+                    ✨ Ángeles, Recordatorios & Kits
+                </button>
+                <button onclick="filterProducts('Flores')" data-cat="Flores" class="cat-tab-btn px-5 py-2.5 rounded-full text-xs font-bold transition-all bg-white text-brand-800 border border-brand-200 hover:border-amber-400">
+                    🌹 Flores & Suculentas
+                </button>
+                <button onclick="filterProducts('Todas')" data-cat="Todas" class="cat-tab-btn px-5 py-2.5 rounded-full text-xs font-bold transition-all bg-amber-100 text-amber-950 border border-amber-300 hover:bg-amber-200">
+                    📦 Ver Todo el Catálogo
+                </button>
+            </div>
         </div>
 
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8" id="products-grid">
-            <!-- Los productos se cargan dinámicamente desde JavaScript -->
+            <!-- Los productos filtrados se cargan dinámicamente desde JavaScript -->
         </div>
     </section>
 
@@ -435,6 +519,8 @@
                             <span>1. Elige el Producto / Molde del Catálogo</span>
                         </label>
                         <select id="custom-shape-select" onchange="onShapeSelectChange(this)" class="w-full p-3 bg-white border border-brand-200 rounded-xl text-stone-800 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-amber-500 shadow-sm cursor-pointer">
+                            <option value="papanoelazul" data-price="15000" data-wholesale="12000">🎅 Papá Noel Azul Navideño — $15.000</option>
+                            <option value="papanoel" data-price="15000" data-wholesale="12000">🎁 Papá Noel Clásico — $15.000</option>
                             <option value="golden" data-price="12000" data-wholesale="9500">🐶 Perro Golden — $12.000</option>
                             <option value="bulldog" data-price="10000" data-wholesale="8000">🐶 Bulldog Francés — $10.000</option>
                             <option value="poodle" data-price="10000" data-wholesale="8000">🐶 Perro Poodle — $10.000</option>
@@ -448,7 +534,6 @@
                             <option value="gatomistico" data-price="12000" data-wholesale="9500">✨ Gatito Místico — $12.000</option>
                             <option value="angelcilindro" data-price="22000" data-wholesale="17500">✨ Combo Ángel — $22.000</option>
                             <option value="conejita" data-price="7500" data-wholesale="6000">🐰 Conejita Corazón — $7.500</option>
-                            <option value="papanoel" data-price="15000" data-wholesale="12000">🎁 Papá Noel — $15.000</option>
                             <option value="ramorosas" data-price="55000" data-wholesale="42000">💐 Ramo de Rosas — $55.000</option>
                             <option value="corazon" data-price="10000" data-wholesale="8000">❤️ Corazón — $10.000</option>
                             <option value="suculentas" data-price="20000" data-wholesale="16000">🪴 Jardín Suculentas — $20.000</option>
@@ -456,8 +541,8 @@
                             <option value="angelcelestial" data-price="18000" data-wholesale="14500">✨ Vela Recuerdo Ángel Celestial — $18.000</option>
                             <option value="ramotulipanes" data-price="15000" data-wholesale="12000">🌷 Vela Ramo de Tulipanes — $15.000</option>
                             <option value="angeldurmiente" data-price="18000" data-wholesale="14500">👼 Vela Ángel Durmiente — $18.000</option>
-                            <option value="velitas7_1" data-price="12000" data-wholesale="10000">🕯️ Fanales Noche de Velitas (Paquete x10) — $12.000</option>
-                            <option value="velitas7_2" data-price="15000" data-wholesale="13000">🌟 Paquete Velas Noche de los Deseos — $15.000</option>
+                            <option value="velitas7_1" data-price="15000" data-wholesale="12000">🕯️ Fanales Noche de Velitas (Paquete x10) — $15.000</option>
+                            <option value="velitas7_2" data-price="12000" data-wholesale="10000">🌟 Paquete Velas Noche de los Deseos — $12.000</option>
                         </select>
                     </div>
 
@@ -477,7 +562,8 @@
                     <div>
                         <label class="block text-sm font-semibold text-brand-900 mb-3">3. Esencia & Aroma</label>
                         <select id="aroma-select" onchange="setCustomOption('aroma', this.value)" class="w-full bg-cream border border-brand-300 rounded-xl p-3 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none">
-                            <option value="Vainilla & Canela">Vainilla & Canela Acogedora</option>
+                            <option value="Vainilla & Canela">Vainilla & Canela Navideña</option>
+                            <option value="Pino & Manzana Roja">Pino & Manzana Roja Festiva</option>
                             <option value="Lavanda & Manzanilla">Lavanda & Manzanilla Relajante</option>
                             <option value="Café & Caramelo">Café Colombiano & Caramelo</option>
                             <option value="Citrus & Jengibre">Citrus Fresco & Jengibre</option>
@@ -488,16 +574,16 @@
                     <!-- Texto Personalizado -->
                     <div>
                         <label class="block text-sm font-semibold text-brand-900 mb-1">4. Mensaje para la Etiqueta (Opcional)</label>
-                        <input type="text" id="label-text" oninput="setCustomOption('label', this.value)" placeholder="Ej: Con amor para Mamá / Feliz Aniversario" maxlength="30" class="w-full bg-cream border border-brand-300 rounded-xl p-3 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                        <input type="text" id="label-text" oninput="setCustomOption('label', this.value)" placeholder="Ej: Feliz Navidad Familia / Con amor" maxlength="30" class="w-full bg-cream border border-brand-300 rounded-xl p-3 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none">
                     </div>
 
                     <!-- Precio final y agregar -->
                     <div class="pt-4 border-t border-brand-200 flex items-center justify-between">
                         <div>
                             <span class="text-xs text-brand-600 block">Precio Personalizado:</span>
-                            <span id="custom-price" class="font-serif text-2xl font-bold text-brand-900">$12.000</span>
+                            <span id="custom-price" class="font-serif text-2xl font-bold text-brand-900">$15.000</span>
                         </div>
-                        <button onclick="addCustomToCart()" class="bg-brand-700 hover:bg-brand-800 text-white font-medium px-6 py-3 rounded-xl transition-all flex items-center gap-2 shadow-md">
+                        <button onclick="addCustomToCart()" class="bg-red-800 hover:bg-red-900 text-white font-medium px-6 py-3 rounded-xl transition-all flex items-center gap-2 shadow-md">
                             <i data-lucide="plus" class="w-4 h-4"></i> Agregar al Carrito
                         </button>
                     </div>
@@ -508,17 +594,17 @@
 
     <!-- INFORMACIÓN DE PRECIOS AL POR MAYOR -->
     <section id="mayoreo" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="bg-gradient-to-r from-brand-800 via-brand-900 to-stone-900 text-white rounded-3xl p-8 sm:p-12 relative overflow-hidden shadow-2xl border border-amber-500/30">
+        <div class="bg-gradient-to-r from-red-950 via-brand-900 to-emerald-950 text-white rounded-3xl p-8 sm:p-12 relative overflow-hidden shadow-2xl border border-amber-400/40">
             <div class="absolute top-4 right-6 sparkle-icon text-amber-300/60 pointer-events-none">
                 <i data-lucide="sparkles" class="w-10 h-10"></i>
             </div>
             <div class="relative z-10 max-w-2xl space-y-4">
                 <span class="bg-amber-500/20 text-amber-200 border border-amber-400/40 text-xs px-3.5 py-1 rounded-full uppercase tracking-wider font-semibold inline-flex items-center gap-1">
-                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Oportunidad de Negocio & Eventos
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Regalos Corporativos, Novenas & Negocios
                 </span>
-                <h2 class="font-serif text-3xl sm:text-4xl font-bold gold-glow-text">¿Necesitas pedidos al por mayor?</h2>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold gold-glow-text">¿Necesitas pedidos navideños al por mayor?</h2>
                 <p class="text-brand-100 text-sm sm:text-base leading-relaxed">
-                    Ofrecemos precios especiales para recuerdos de bodas, bautizos, detalles corporativos o para revender en tu negocio en Bogotá.
+                    Ofrecemos precios especiales a partir de 12 unidades para novenas de aguinaldos, regalos empresariales, bodas, bautizos o para revender en Bogotá.
                 </p>
                 <button onclick="openWhatsAppConsult()" class="bg-gradient-to-r from-amber-200 via-amber-100 to-amber-300 text-stone-900 hover:bg-white font-bold px-7 py-3.5 rounded-xl transition-all inline-flex items-center gap-2 shadow-lg hover:scale-105">
                     <i data-lucide="message-circle" class="w-5 h-5 text-emerald-600"></i> Cotizar por Mayor en WhatsApp
@@ -533,7 +619,7 @@
         <div class="absolute right-0 top-0 h-full w-full max-w-md bg-white shadow-2xl pointer-events-auto flex flex-col justify-between transform translate-x-full transition-transform duration-300 custom-scrollbar overflow-y-auto" id="drawer-content">
             <div class="p-6 border-b border-brand-100 flex items-center justify-between bg-cream">
                 <div class="flex items-center gap-2">
-                    <i data-lucide="shopping-bag" class="w-5 h-5 text-brand-700"></i>
+                    <i data-lucide="shopping-bag" class="w-5 h-5 text-red-700"></i>
                     <h3 class="font-serif text-xl font-bold text-brand-900">Tu Pedido</h3>
                 </div>
                 <div class="flex items-center gap-2">
@@ -579,7 +665,7 @@
                     </div>
                 </div>
 
-                <button onclick="processOrderTicket()" class="w-full bg-brand-700 hover:bg-brand-800 text-white font-bold py-3.5 rounded-xl shadow-lg transition-all flex items-center justify-center gap-2 text-sm">
+                <button onclick="processOrderTicket()" class="w-full bg-red-800 hover:bg-red-900 text-white font-bold py-3.5 rounded-xl shadow-lg transition-all flex items-center justify-center gap-2 text-sm">
                     <i data-lucide="receipt" class="w-5 h-5"></i> Generar Ticket & Confirmar
                 </button>
 
@@ -597,14 +683,12 @@
                 <i data-lucide="x" class="w-6 h-6"></i>
             </button>
 
-            <!-- Encabezado del Ticket -->
             <div class="border-b border-dashed border-brand-300 pb-3">
                 <h3 class="font-serif text-2xl font-bold text-gray-900">Cera del Alma</h3>
                 <p class="text-xs text-stone-500">Bogotá, Colombia • Hecho a Mano</p>
                 <span id="ticket-order-num" class="inline-block mt-2 bg-amber-100 text-amber-900 text-[11px] font-mono px-2.5 py-0.5 rounded-full font-bold">Orden #CA-0000</span>
             </div>
 
-            <!-- Opción 1: Contenedor Pago Nequi (Con QR Ampliado) -->
             <div id="nequi-qr-container" class="bg-purple-50 p-4 rounded-2xl border border-purple-100 space-y-2">
                 <p class="text-xs font-bold text-purple-900">Escanea el QR desde tu App Nequi:</p>
                 
@@ -616,7 +700,6 @@
                 <p class="text-xs text-purple-800 font-semibold">Titular: Cera del Alma</p>
             </div>
 
-            <!-- Opción 2: Contenedor Pago Contra Entrega -->
             <div id="cod-container" class="bg-stone-50 p-4 rounded-2xl border border-stone-200 text-left space-y-1 hidden">
                 <div class="flex items-center gap-2 text-stone-900 font-bold text-xs">
                     <i data-lucide="truck" class="w-4 h-4 text-amber-800"></i>
@@ -627,7 +710,6 @@
                 </p>
             </div>
 
-            <!-- Resumen en Formato Ticket -->
             <div id="ticket-summary-details" class="text-left text-xs space-y-1 font-mono bg-stone-50 p-3 rounded-xl border border-stone-200">
                 <!-- Se completa dinámicamente desde JS -->
             </div>
@@ -639,12 +721,12 @@
     </div>
 
     <!-- BOTÓN FLOTANTE DE WHATSAPP -->
-    <a href="https://wa.me/573214291422?text=Hola,%20quisiera%20recibir%20informaci%C3%B3n%20sobre%20las%20velas%20de%20Cera%20del%20Alma." target="_blank" class="fixed bottom-6 right-6 z-40 bg-green-500 text-white p-4 rounded-full shadow-2xl hover:bg-green-600 hover:scale-110 transition-all flex items-center justify-center">
+    <a href="https://wa.me/573214291422?text=Hola,%20quisiera%20recibir%20informaci%C3%B3n%20sobre%20las%20velas%20navide%C3%B1as%20de%20Cera%20del%20Alma." target="_blank" class="fixed bottom-6 right-6 z-40 bg-green-500 text-white p-4 rounded-full shadow-2xl hover:bg-green-600 hover:scale-110 transition-all flex items-center justify-center">
         <i data-lucide="message-circle" class="w-7 h-7"></i>
     </a>
 
     <!-- SECCIÓN INTERACTIVA: ESPECIAL 7 DE VELITAS Y NAVIDAD -->
-    <section id="navidad" class="py-20 relative overflow-hidden bg-gradient-to-br from-red-950 via-stone-950 to-amber-950 text-white border-y-2 border-amber-500/50 gold-border-glow">
+    <section id="navidad" class="py-20 relative overflow-hidden bg-gradient-to-br from-red-950 via-stone-950 to-emerald-950 text-white border-y-2 border-amber-500/60 gold-border-glow">
         <div class="absolute inset-0 pointer-events-none opacity-30 bg-[radial-gradient(#fef08a_1.5px,transparent_1.5px)] [background-size:28px_28px]"></div>
 
         <div class="absolute top-6 left-12 sparkle-icon text-amber-300 pointer-events-none">
@@ -657,7 +739,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-12">
             
             <div class="text-center space-y-4 max-w-3xl mx-auto">
-                <div class="inline-flex items-center gap-2 bg-gradient-to-r from-amber-500/20 via-amber-400/30 to-amber-500/20 border border-amber-400/60 px-5 py-2 rounded-full text-xs font-bold text-amber-200 backdrop-blur-md shadow-lg">
+                <div class="inline-flex items-center gap-2 bg-gradient-to-r from-red-500/30 via-amber-400/30 to-emerald-500/30 border border-amber-400/60 px-5 py-2 rounded-full text-xs font-bold text-amber-200 backdrop-blur-md shadow-lg">
                     <i data-lucide="flame" class="w-4 h-4 text-amber-300 animate-pulse"></i>
                     <span class="tracking-widest uppercase">Edición Festiva 7 de Diciembre & Navidad</span>
                     <i data-lucide="flame" class="w-4 h-4 text-amber-300 animate-pulse"></i>
@@ -711,8 +793,8 @@
                     </div>
                     <div class="mt-4 pt-3 border-t border-stone-800 flex items-center justify-between">
                         <div>
-                            <span class="text-amber-300 font-extrabold text-base block">$12.000 COP</span>
-                            <span class="text-[10px] text-amber-200/80 font-medium font-bold text-amber-400">Combo x3 Paquetes: $36.000</span>       
+                            <span class="text-amber-300 font-extrabold text-base block">$15.000 COP</span>
+                            <span class="text-[10px] text-amber-200/80 font-medium">Mayor: $12.000 COP</span>
                         </div>
                         <button onclick="addToCart(22)" class="bg-gradient-to-r from-amber-400 to-amber-600 text-stone-950 font-bold px-3.5 py-2 rounded-xl text-xs flex items-center gap-1 shadow-md hover:scale-105 transition-all">
                             <i data-lucide="plus" class="w-3.5 h-3.5"></i> Agregar
@@ -734,8 +816,8 @@
                     </div>
                     <div class="mt-4 pt-3 border-t border-stone-800 flex items-center justify-between">
                         <div>
-                            <span class="text-amber-300 font-extrabold text-base block">$15.000 COP / Paquete</span>
-                            <span class="text-[10px] text-amber-200/80 font-medium">Mayor: $13.000 COP</span>
+                            <span class="text-amber-300 font-extrabold text-base block">$12.000 COP / Paquete</span>
+                            <span class="text-[10px] font-bold text-amber-400">Combo x3 Paquetes: $36.000</span>
                         </div>
                         <button onclick="addToCart(23)" class="bg-gradient-to-r from-amber-400 to-amber-600 text-stone-950 font-bold px-3.5 py-2 rounded-xl text-xs flex items-center gap-1 shadow-md hover:scale-105 transition-all">
                             <i data-lucide="plus" class="w-3.5 h-3.5"></i> Agregar
@@ -817,43 +899,45 @@
     <script>
         const PHONE_NUMBER = "573214291422";
 
-        // Base de Datos Completa de Productos (1 al 23)
+        // Base de Datos Completa de Productos (1 al 24) con Categorías Agrupadas
         const products = [
+            { id: 24, name: "Vela Papá Noel Azul Navideño", price: 15000, wholesalePrice: 12000, image: "img/vela24.jpg.jpeg", category: "Navidad", badge: "Navideño Azul ❄️" },
+            { id: 14, name: "Vela Papá Noel Navideño", price: 15000, wholesalePrice: 12000, image: "img/vela14.jpg.jpeg", category: "Navidad", badge: "Navideño 🎄" },
+            { id: 22, name: "Fanales Artesanales 7 de Velitas (x10)", price: 15000, wholesalePrice: 12000, image: "img/vela22.jpg.jpeg", category: "Navidad", badge: "Especial 7 Diciembre 🕯️" },
+            { id: 23, name: "Vela Noche de los Deseos (x10)", price: 12000, wholesalePrice: 10000, image: "img/vela23.jpg.jpeg", category: "Navidad", badge: "Noche de Deseos ✨" },
             { id: 1, name: "Vela Perro Golden", price: 12000, wholesalePrice: 9500, image: "img/vela1.jpg.jpeg", category: "Mascotas" },
             { id: 2, name: "Vela Bulldog Francés", price: 10000, wholesalePrice: 8000, image: "img/vela2.jpg.jpeg", category: "Mascotas" },
             { id: 3, name: "Vela Perro Poodle", price: 10000, wholesalePrice: 8000, image: "img/vela3.jpg.jpeg", category: "Mascotas" },
             { id: 4, name: "Vela Shiba Inu", price: 8000, wholesalePrice: 6500, image: "img/vela4.jpg.jpeg", category: "Mascotas" },
             { id: 5, name: "Vela Perro Pug", price: 8000, wholesalePrice: 6500, image: "img/vela5.jpg.jpeg", category: "Mascotas" },
-            { id: 6, name: "Vela Ángel Querubín", price: 12000, wholesalePrice: 9500, image: "img/vela6.jpg.jpeg", category: "Especiales" },
             { id: 7, name: "Vela Perro Shih Tzu", price: 12000, wholesalePrice: 9500, image: "img/vela7.jpg.jpeg", category: "Mascotas" },
-            { id: 8, name: "Vela Bebé Durmiendo", price: 12000, wholesalePrice: 9500, image: "img/vela8.jpg.jpeg", category: "Especiales" },
-            { id: 9, name: "Vela Frasco Premium Recordatorio", price: 15000, wholesalePrice: 12000, image: "img/vela9.jpg.jpeg", category: "Recordatorios" },
             { id: 10, name: "Vela Perrito Cocker", price: 10000, wholesalePrice: 8000, image: "img/vela10.jpg.jpeg", category: "Mascotas" },
             { id: 11, name: "Vela Gatito Místico", price: 12000, wholesalePrice: 9500, image: "img/vela11.jpg.jpeg", category: "Mascotas" },
-            { id: 12, name: "Set Dúo Ángel y Cilindro", price: 22000, wholesalePrice: 17500, image: "img/vela12.jpg.jpeg", category: "Kits", badge: "Combo 🎁" },
+            { id: 12, name: "Set Dúo Ángel y Cilindro", price: 22000, wholesalePrice: 17500, image: "img/vela12.jpg.jpeg", category: "Especiales", badge: "Combo 🎁" },
+            { id: 6, name: "Vela Ángel Querubín", price: 12000, wholesalePrice: 9500, image: "img/vela6.jpg.jpeg", category: "Especiales" },
+            { id: 8, name: "Vela Bebé Durmiendo", price: 12000, wholesalePrice: 9500, image: "img/vela8.jpg.jpeg", category: "Especiales" },
+            { id: 9, name: "Vela Frasco Premium Recordatorio", price: 15000, wholesalePrice: 12000, image: "img/vela9.jpg.jpeg", category: "Especiales" },
+            { id: 19, name: "Vela Recuerdo Ángel Celestial", price: 18000, wholesalePrice: 14500, image: "img/vela19.jpg.jpeg", category: "Especiales" },
+            { id: 21, name: "Vela Ángel Durmiente", price: 18000, wholesalePrice: 14500, image: "img/vela21.jpg.jpeg", category: "Especiales" },
             { id: 13, name: "Vela Conejita con Corazón", price: 7500, wholesalePrice: 6000, image: "img/vela13.jpg.jpeg", category: "Especiales" },
-            { id: 14, name: "Vela Papá Noel Navideño", price: 15000, wholesalePrice: 12000, image: "img/vela14.jpg.jpeg", category: "Temporada", badge: "Navideño 🎄" },
-            { id: 15, name: "Vela Ramo de Rosas Multicolor", price: 55000, wholesalePrice: 42000, image: "img/vela15.jpg.jpeg", category: "Decorativas" },
             { id: 16, name: "Vela Corazón Texturizado", price: 10000, wholesalePrice: 8000, image: "img/vela16.jpg.jpeg", category: "Especiales" },
-            { id: 17, name: "Vela Jardín de Suculentas", price: 20000, wholesalePrice: 16000, image: "img/vela17.jpg.jpeg", category: "Botánica" },
-            { id: 18, name: "Vela Fantasmita Amigable", price: 15000, wholesalePrice: 12000, image: "img/vela18.jpg.jpeg", category: "Temporada" },
-            { id: 19, name: "Vela Recuerdo Ángel Celestial", price: 18000, wholesalePrice: 14500, image: "img/vela19.jpg.jpeg", category: "Novedad" },
-            { id: 20, name: "Vela Ramo de Tulipanes", price: 15000, wholesalePrice: 12000, image: "img/vela20.jpg.jpeg", category: "Novedad" },
-            { id: 21, name: "Vela Ángel Durmiente", price: 18000, wholesalePrice: 14500, image: "img/vela21.jpg.jpeg", category: "Novedad" },
-            { id: 22, name: "Fanales Artesanales 7 de Velitas (x10)", price: 12000, wholesalePrice: 10000, image: "img/vela22.jpg.jpeg", category: "7 de Velitas", badge: "Especial 7 Diciembre 🕯️" },
-            { id: 23, name: "Vela Noche de los Deseos (x10)", price: 15000, wholesalePrice: 13000, image: "img/vela23.jpg.jpeg", category: "7 de Velitas", badge: "Noche de Deseos ✨" }
+            { id: 18, name: "Vela Fantasmita Amigable", price: 15000, wholesalePrice: 12000, image: "img/vela18.jpg.jpeg", category: "Especiales" },
+            { id: 15, name: "Vela Ramo de Rosas Multicolor", price: 55000, wholesalePrice: 42000, image: "img/vela15.jpg.jpeg", category: "Flores" },
+            { id: 20, name: "Vela Ramo de Tulipanes", price: 15000, wholesalePrice: 12000, image: "img/vela20.jpg.jpeg", category: "Flores" },
+            { id: 17, name: "Vela Jardín de Suculentas", price: 20000, wholesalePrice: 16000, image: "img/vela17.jpg.jpeg", category: "Flores" }
         ];
 
+        let currentCategory = 'Navidad';
         let cart = [];
         let selectedPaymentMethod = 'nequi';
 
         let currentCustom = {
-            shape: 'golden',
+            shape: 'papanoelazul',
             color: '#FDFBF7',
             aroma: 'Vainilla & Canela',
             label: '',
-            price: 12000,
-            wholesalePrice: 9500
+            price: 15000,
+            wholesalePrice: 12000
         };
 
         const colorNames = {
@@ -869,6 +953,8 @@
         };
 
         const shapeNames = {
+            'papanoelazul': 'Vela Papá Noel Azul Navideño ($15.000)',
+            'papanoel': 'Vela Papá Noel Navideño ($15.000)',
             'golden': 'Vela Escultural Perro Golden ($12.000)',
             'bulldog': 'Vela Escultural Bulldog Francés ($10.000)',
             'poodle': 'Vela Escultural Perro Poodle ($10.000)',
@@ -882,7 +968,6 @@
             'gatomistico': 'Vela Gatito Místico ($12.000)',
             'angelcilindro': 'Set Dúo Ángel y Cilindro Corazones ($22.000)',
             'conejita': 'Vela Conejita con Corazón ($7.500)',
-            'papanoel': 'Vela Papá Noel Navideño ($15.000)',
             'ramorosas': 'Vela Ramo de Rosas Multicolor ($55.000)',
             'corazon': 'Vela Corazón Texturizado ($10.000)',
             'suculentas': 'Vela Jardín de Suculentas ($20.000)',
@@ -890,8 +975,8 @@
             'angelcelestial': 'Vela Recuerdo Ángel Celestial ($18.000)',
             'ramotulipanes': 'Vela Ramo de Tulipanes ($15.000)',
             'angeldurmiente': 'Vela Ángel Durmiente ($18.000)',
-            'velitas7_1': 'Fanales Artesanales 7 de Velitas x10 ($12.000)',
-            'velitas7_2': 'Vela Noche de los Deseos x10 ($15.000)'
+            'velitas7_1': 'Fanales Artesanales 7 de Velitas x10 ($15.000)',
+            'velitas7_2': 'Vela Noche de los Deseos x10 ($12.000)'
         };
 
         function closeWelcomeModal() {
@@ -904,18 +989,49 @@
             }
         }
 
+        function filterProducts(category) {
+            currentCategory = category;
+
+            // Actualizar pestañas escritorio
+            document.querySelectorAll('.cat-tab-btn').forEach(btn => {
+                if (btn.getAttribute('data-cat') === category) {
+                    btn.className = "cat-tab-btn px-5 py-2.5 rounded-full text-xs font-bold transition-all shadow-md bg-gradient-to-r from-red-800 to-red-900 text-white border border-amber-400";
+                } else if (btn.getAttribute('data-cat') === 'Todas') {
+                    btn.className = "cat-tab-btn px-5 py-2.5 rounded-full text-xs font-bold transition-all bg-amber-100 text-amber-950 border border-amber-300 hover:bg-amber-200";
+                } else {
+                    btn.className = "cat-tab-btn px-5 py-2.5 rounded-full text-xs font-bold transition-all bg-white text-brand-800 border border-brand-200 hover:border-amber-400";
+                }
+            });
+
+            // Sincronizar select móvil
+            const mobileSelect = document.getElementById('mobile-category-select');
+            if (mobileSelect && mobileSelect.value !== category) {
+                mobileSelect.value = category;
+            }
+
+            renderProducts();
+        }
+
         function renderProducts() {
             const grid = document.getElementById('products-grid') || document.getElementById('product-grid');
             if (!grid) return;
 
-            grid.innerHTML = products.map(p => {
+            const filteredProducts = currentCategory === 'Todas'
+                ? products
+                : products.filter(p => p.category === currentCategory);
+
+            grid.innerHTML = filteredProducts.map(p => {
                 const badgeHTML = p.badge ? `
-                    <div class="absolute top-0 right-0 w-32 h-32 overflow-hidden z-10 pointer-events-none">
-                        <div class="absolute transform rotate-45 bg-amber-500 text-stone-950 text-[9px] font-black uppercase tracking-wider text-center py-1 right-[-35px] top-[20px] w-[130px] shadow-md border-y border-amber-300">
+                    <div class="absolute top-0 right-0 w-36 h-36 overflow-hidden z-10 pointer-events-none">
+                        <div class="absolute transform rotate-45 bg-amber-500 text-stone-950 text-[9px] font-black uppercase tracking-wider text-center py-1 right-[-38px] top-[22px] w-[145px] shadow-md border-y border-amber-300">
                             ${p.badge}
                         </div>
                     </div>
                 ` : '';
+
+                const extraInfo = p.id === 23
+                    ? `<span class="text-[10px] text-amber-800 font-bold block mt-0.5">Combo x3 Paquetes: $36.000</span>`
+                    : '';
 
                 return `
                     <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all border border-brand-200 card-sparkle-glow flex flex-col justify-between">
@@ -929,6 +1045,7 @@
                             </div>
                             <div class="p-5 space-y-2">
                                 <h3 class="font-serif text-lg font-bold text-brand-900">${p.name}</h3>
+                                ${extraInfo}
                                 <div class="pt-2 flex items-baseline justify-between">
                                     <div>
                                         <span class="text-lg font-bold text-brand-900">$${p.price.toLocaleString('es-CO')}</span>
@@ -942,7 +1059,7 @@
                             </div>
                         </div>
                         <div class="p-5 pt-0">
-                            <button onclick="addToCart(${p.id})" class="w-full bg-brand-100 hover:bg-brand-200 text-brand-900 font-medium py-2.5 rounded-xl transition-colors flex items-center justify-center gap-2 text-sm">
+                            <button onclick="addToCart(${p.id})" class="w-full bg-brand-100 hover:bg-amber-200 text-brand-900 font-semibold py-2.5 rounded-xl transition-colors flex items-center justify-center gap-2 text-sm">
                                 <i data-lucide="plus" class="w-4 h-4"></i> Agregar al Carrito
                             </button>
                         </div>
@@ -958,6 +1075,7 @@
             const ctx = canvas.getContext('2d');
 
             const imageMap = {
+                'papanoelazul': 'img/vela24.jpg.jpeg',
                 'golden': 'img/vela1.jpg.jpeg',
                 'bulldog': 'img/vela2.jpg.jpeg',
                 'poodle': 'img/vela3.jpg.jpeg',
@@ -986,7 +1104,7 @@
                 'velitas7_1': 'img/vela22.jpg.jpeg',
                 'velitas7_2': 'img/vela23.jpg.jpeg'
             };
-            const imageSrc = imageMap[currentCustom.shape] || `img/vela1.jpg.jpeg`;
+            const imageSrc = imageMap[currentCustom.shape] || `img/vela24.jpg.jpeg`;
 
             const img = new Image();
             img.onload = function () {
@@ -1137,7 +1255,7 @@
         function onShapeSelectChange(selectEl) {
             const selectedOption = selectEl.options[selectEl.selectedIndex];
             const shapeValue = selectEl.value;
-            const price = parseInt(selectedOption.getAttribute('data-price')) || 12000;
+            const price = parseInt(selectedOption.getAttribute('data-price')) || 15000;
             const wholesalePrice = parseInt(selectedOption.getAttribute('data-wholesale')) || price;
 
             setCustomOption('shape', shapeValue, price, wholesalePrice);
@@ -1172,8 +1290,8 @@
             cart.push({
                 id: Date.now(),
                 name: `Vela Personalizada (${shapeLabel.split('(')[0].trim()})`,
-                price: currentCustom.price || 12000,
-                wholesalePrice: currentCustom.wholesalePrice || currentCustom.price || 9500,
+                price: currentCustom.price || 15000,
+                wholesalePrice: currentCustom.wholesalePrice || currentCustom.price || 12000,
                 qty: 1,
                 isCustom: true,
                 details: `Color: ${colorLabel} | Aroma: ${currentCustom.aroma || 'Sin aroma'} | Label: ${currentCustom.label || 'Sin texto'}`
@@ -1352,7 +1470,7 @@
             }
 
             const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
-            let msg = `Hola Cera del Alma! 🕯️ Quisiera realizar el siguiente pedido en Bogotá:\n\n`;
+            let msg = `Hola Cera del Alma! 🕯️🎄 Quisiera realizar el siguiente pedido en Bogotá:\n\n`;
 
             cart.forEach(item => {
                 const effectivePrice = (totalQty >= 12) ? item.wholesalePrice : item.price;
@@ -1409,16 +1527,16 @@
         }
 
         function openWhatsAppConsult() {
-            const msg = "Hola, me interesa solicitar una cotización de velas al por mayor para un evento/negocio en Bogotá.";
+            const msg = "Hola, me interesa solicitar una cotización de velas navideñas al por mayor para un evento/negocio en Bogotá.";
             window.open(`https://wa.me/${PHONE_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
         }
 
         function startXmasCountdown() {
             const currentYear = new Date().getFullYear();
-            let xmasDate = new Date(`December 1, ${currentYear} 00:00:00`).getTime();
+            let xmasDate = new Date(`December 7, ${currentYear} 00:00:00`).getTime();
 
             if (new Date().getTime() > xmasDate) {
-                xmasDate = new Date(`December 1, ${currentYear + 1} 00:00:00`).getTime();
+                xmasDate = new Date(`December 7, ${currentYear + 1} 00:00:00`).getTime();
             }
 
             function updateTimer() {
@@ -1448,7 +1566,7 @@
         }
 
         function reserveXmasCollection() {
-            const msg = "Hola Cera del Alma! 🕯️✨ Quisiera consultar y apartar mi pedido especial para la Noche de las Velitas (7 de Diciembre) en Bogotá.";
+            const msg = "Hola Cera del Alma! 🕯️✨ Quisiera consultar y apartar mi pedido especial para la Noche de las Velitas (7 de Diciembre) y Navidad en Bogotá.";
             window.open(`https://wa.me/${PHONE_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
         }
 
@@ -1458,13 +1576,14 @@
             updateCart();
             startXmasCountdown();
             if (window.lucide) lucide.createIcons();
+
             document.addEventListener('click', function() {
-    const audio = document.getElementById('bg-music');
-    if (audio && audio.paused) {
-        audio.volume = 0.3; // Volumen al 30%
-        audio.play().catch(e => console.log("Audio a la espera de interacción"));
-    }
-}, { once: true });
+                const audio = document.getElementById('bg-music');
+                if (audio && audio.paused) {
+                    audio.volume = 0.3; // Volumen suave al 30%
+                    audio.play().catch(e => console.log("Audio a la espera de interacción"));
+                }
+            }, { once: true });
         };
     </script>
 </body>
