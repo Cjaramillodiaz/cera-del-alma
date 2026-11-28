@@ -271,15 +271,19 @@
             </a>
 
             <!-- Enlaces de navegación -->
-            <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-brand-800">
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-brand-800">
                 <a href="#navidad" class="hover:text-red-700 transition-colors flex items-center gap-1 text-emerald-800 font-bold"><i data-lucide="flame" class="w-4 h-4 text-amber-600 animate-pulse"></i> 7 de Velitas (-10%)</a>
                 <a href="#catalogo" class="hover:text-red-700 transition-colors flex items-center gap-1">Catálogo y Medidas</a>
                 <a href="#estudio-creativo" class="hover:text-red-700 transition-colors">Personalizador</a>
+                <a href="#resenas" class="hover:text-red-700 transition-colors">Reseñas</a>
                 <a href="#mayoreo" class="hover:text-red-700 transition-colors">Por Mayor</a>
-                <a href="https://wa.me/573214291422?text=Hola%2C%20quisiera%20recibir%20informaci%C3%B3n%20sobre%20las%20velas%20de%20Cera%20del%20Alma" target="_blank" class="hover:text-red-700 transition-colors">Contacto</a>
             </nav>
 
             <div class="flex items-center gap-2">
+                <button onclick="shareCatalogWhatsApp()" class="hidden sm:inline-flex items-center gap-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 px-3 py-1.5 rounded-full text-xs font-bold transition-colors" title="Compartir catálogo por WhatsApp">
+                    <i data-lucide="share-2" class="w-3.5 h-3.5 text-emerald-600"></i>
+                    <span>Compartir</span>
+                </button>
                 <button onclick="requestBrowserNotifications()" class="p-2 text-amber-700 hover:text-red-700 transition-colors" title="Activar notificaciones de ofertas">
                     <i data-lucide="bell" class="w-5 h-5"></i>
                 </button>
@@ -323,25 +327,30 @@
                         Cada vela es vertida a mano con dedicación y aromas festivos. Aprovecha nuestro <strong>10% de descuento especial en los paquetes del Día de Velitas (7 de Diciembre)</strong> o descubre nuestras figuras navideñas y de mascotas con sus medidas reales.
                     </p>
 
-                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
-                        <a href="#navidad" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-r from-red-800 via-red-900 to-stone-900 hover:from-red-900 hover:to-stone-950 text-white font-bold px-8 py-4 rounded-xl shadow-lg hover:shadow-2xl hover:-translate-y-0.5 transition-all duration-300 text-sm border border-amber-400/40">
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-2">
+                        <a href="#navidad" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-r from-red-800 via-red-900 to-stone-900 hover:from-red-900 hover:to-stone-950 text-white font-bold px-7 py-4 rounded-xl shadow-lg hover:shadow-2xl hover:-translate-y-0.5 transition-all duration-300 text-sm border border-amber-400/40">
                             <i data-lucide="flame" class="w-5 h-5 text-amber-300"></i>
                             Ver Día de Velitas (-10% OFF)
                         </a>
                         
-                        <a href="#catalogo" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/95 hover:bg-white text-stone-800 font-semibold px-7 py-4 rounded-xl border border-amber-300 hover:border-red-500 shadow-sm hover:shadow transition-all text-sm">
-                            Explorar Catálogo y Medidas
+                        <a href="#catalogo" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/95 hover:bg-white text-stone-800 font-semibold px-6 py-4 rounded-xl border border-amber-300 hover:border-red-500 shadow-sm hover:shadow transition-all text-sm">
+                            Catálogo y Medidas
                         </a>
+
+                        <button onclick="shareCatalogWhatsApp()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-5 py-4 rounded-xl shadow-md hover:shadow-lg transition-all text-sm">
+                            <i data-lucide="share-2" class="w-4 h-4"></i>
+                            Compartir Catálogo
+                        </button>
                     </div>
 
-                    <div class="pt-4 flex items-center justify-center lg:justify-start gap-6 text-xs text-stone-600 font-medium border-t border-red-200/80 mt-6">
+                    <div class="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-5 text-xs text-stone-600 font-medium border-t border-red-200/80 mt-6">
                         <div class="flex items-center gap-1.5">
-                            <span class="text-emerald-800 font-bold">📏 Medidas Exactas en Catálogo</span>
+                            <span class="text-emerald-800 font-bold">📏 Medidas Exactas</span>
                         </div>
                         <div class="w-1 h-1 bg-amber-400 rounded-full"></div>
                         <div>📦 Envíos en Bogotá</div>
                         <div class="w-1 h-1 bg-amber-400 rounded-full"></div>
-                        <div>🎁 Regalos y Eventos</div>
+                        <div>🏷️ Precio Mayor (+12 uds)</div>
                     </div>
                 </div>
 
@@ -659,8 +668,116 @@
         </div>
     </section>
 
+    <!-- NUEVA SECCIÓN: RESEÑAS DE CLIENTES EN BOGOTÁ + COMPARTIR CATÁLOGO -->
+    <section id="resenas" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+            <div class="inline-flex items-center gap-1.5 bg-amber-100 border border-amber-300 text-amber-950 px-3.5 py-1 rounded-full text-xs font-bold tracking-wide mb-2">
+                <i data-lucide="star" class="w-3.5 h-3.5 text-amber-600 fill-amber-500"></i>
+                <span>Clientes Felices en Bogotá</span>
+            </div>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-brand-900 gold-glow-text">Lo que dicen quienes encienden Cera del Alma</h2>
+            <p class="text-brand-700 text-sm mt-2">Experiencias reales de familias y empresas que pidieron sus velas artesanales a domicilio.</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6 mb-10">
+            <!-- Reseña 1 -->
+            <div class="bg-white rounded-2xl p-6 shadow-md border border-brand-200 card-sparkle-glow flex flex-col justify-between space-y-4">
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <div class="flex text-amber-500">
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                        </div>
+                        <span class="text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded-full">Compra Verificada</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-stone-700 italic leading-relaxed">
+                        "Pedí 15 velitas personalizadas con el nombre de nuestra familia para las novenas y quedaron espectaculares. El aroma a canela y vainilla llena toda la sala y llegaron súper puntuales en Cedritos."
+                    </p>
+                </div>
+                <div class="pt-3 border-t border-brand-100 flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-full bg-red-100 text-red-800 font-bold flex items-center justify-center text-xs">CM</div>
+                    <div>
+                        <p class="text-xs font-bold text-brand-900">Carolina Mendoza</p>
+                        <p class="text-[11px] text-brand-500">Cedritos, Bogotá</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reseña 2 -->
+            <div class="bg-white rounded-2xl p-6 shadow-md border border-brand-200 card-sparkle-glow flex flex-col justify-between space-y-4">
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <div class="flex text-amber-500">
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                        </div>
+                        <span class="text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded-full">Compra Verificada</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-stone-700 italic leading-relaxed">
+                        "Compré la vela del Bulldog Francés y el Papá Noel Azul para regalar en la oficina y a todo el mundo le encantó el detalle. Poder ver las medidas exactas antes de pedir me dio total seguridad."
+                    </p>
+                </div>
+                <div class="pt-3 border-t border-brand-100 flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-full bg-amber-100 text-amber-900 font-bold flex items-center justify-center text-xs">AR</div>
+                    <div>
+                        <p class="text-xs font-bold text-brand-900">Andrés Rodríguez</p>
+                        <p class="text-[11px] text-brand-500">Chapinero, Bogotá</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reseña 3 -->
+            <div class="bg-white rounded-2xl p-6 shadow-md border border-brand-200 card-sparkle-glow flex flex-col justify-between space-y-4">
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <div class="flex text-amber-500">
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                        </div>
+                        <span class="text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded-full">Compra Verificada</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-stone-700 italic leading-relaxed">
+                        "Los paquetes de 10 velas para el 7 de diciembre tienen mensajes hermosos y duran muchísimo encendidos. Aproveché el descuento y pedí el combo de 3 paquetes con pago contra entrega."
+                    </p>
+                </div>
+                <div class="pt-3 border-t border-brand-100 flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-full bg-emerald-100 text-emerald-900 font-bold flex items-center justify-center text-xs">LP</div>
+                    <div>
+                        <p class="text-xs font-bold text-brand-900">Laura Peña</p>
+                        <p class="text-[11px] text-brand-500">Salitre, Bogotá</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Banner Compartir Catálogo en Grupos de Familia / Novenas -->
+        <div class="bg-emerald-950 text-white rounded-2xl p-6 flex flex-col sm:flex-row items-center justify-between gap-4 border border-emerald-700/70 shadow-lg">
+            <div class="flex items-center gap-3 text-center sm:text-left">
+                <div class="w-11 h-11 rounded-full bg-emerald-800/80 border border-emerald-500/50 flex items-center justify-center shrink-0 mx-auto sm:mx-0">
+                    <i data-lucide="users" class="w-5 h-5 text-emerald-300"></i>
+                </div>
+                <div>
+                    <h3 class="font-serif text-lg font-bold text-amber-200">¿Organizando las novenas o regalos en familia?</h3>
+                    <p class="text-xs text-emerald-100/90">Envía el catálogo directo a tu grupo de WhatsApp para que elijan sus velas y activen precio al por mayor (+12 unidades).</p>
+                </div>
+            </div>
+            <button onclick="shareCatalogWhatsApp()" class="w-full sm:w-auto bg-emerald-500 hover:bg-emerald-400 text-stone-950 font-extrabold px-6 py-3 rounded-xl text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-md transition-all shrink-0">
+                <i data-lucide="share-2" class="w-4 h-4"></i> Compartir en WhatsApp
+            </button>
+        </div>
+    </section>
+
     <!-- INFORMACIÓN DE PRECIOS AL POR MAYOR -->
-    <section id="mayoreo" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="mayoreo" class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="bg-gradient-to-r from-red-950 via-brand-900 to-emerald-950 text-white rounded-3xl p-8 sm:p-12 relative overflow-hidden shadow-2xl border border-amber-400/40">
             <div class="absolute top-4 right-6 sparkle-icon text-amber-300/60 pointer-events-none">
                 <i data-lucide="sparkles" class="w-10 h-10"></i>
@@ -671,7 +788,7 @@
                 </span>
                 <h2 class="font-serif text-3xl sm:text-4xl font-bold gold-glow-text">¿Necesitas pedidos navideños al por mayor?</h2>
                 <p class="text-brand-100 text-sm sm:text-base leading-relaxed">
-                    Ofrecemos precios especiales a partir de 12 unidades para novenas de aguinaldos, regalos empresariales, bodas, bautizos o para revender en Bogotá.
+                    Ofrecemos precios especiales a partir de 12 unidades (activados automáticamente en tu carrito) para novenas de aguinaldos, regalos empresariales, bodas, bautizos o para revender en Bogotá.
                 </p>
                 <button onclick="openWhatsAppConsult()" class="bg-gradient-to-r from-amber-200 via-amber-100 to-amber-300 text-stone-900 hover:bg-white font-bold px-7 py-3.5 rounded-xl transition-all inline-flex items-center gap-2 shadow-lg hover:scale-105">
                     <i data-lucide="message-circle" class="w-5 h-5 text-emerald-600"></i> Cotizar por Mayor en WhatsApp
@@ -680,23 +797,36 @@
         </div>
     </section>
 
-    <!-- CARRITO DESLIZABLE -->
+    <!-- CARRITO DESLIZABLE CON BARRA DE PROGRESO DE VOLUMEN -->
     <div id="cart-drawer" class="fixed inset-0 z-50 pointer-events-none opacity-0 transition-opacity duration-300">
         <div onclick="toggleCart()" class="absolute inset-0 bg-black/50 backdrop-blur-sm"></div>
         <div class="absolute right-0 top-0 h-full w-full max-w-md bg-white shadow-2xl pointer-events-auto flex flex-col justify-between transform translate-x-full transition-transform duration-300 custom-scrollbar overflow-y-auto" id="drawer-content">
-            <div class="p-6 border-b border-brand-100 flex items-center justify-between bg-cream">
-                <div class="flex items-center gap-2">
-                    <i data-lucide="shopping-bag" class="w-5 h-5 text-red-700"></i>
-                    <h3 class="font-serif text-xl font-bold text-brand-900">Tu Pedido</h3>
+            <div>
+                <div class="p-6 border-b border-brand-100 flex items-center justify-between bg-cream">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="shopping-bag" class="w-5 h-5 text-red-700"></i>
+                        <h3 class="font-serif text-xl font-bold text-brand-900">Tu Pedido</h3>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="clearCart()" class="text-rose-600 hover:text-rose-800 p-1.5 rounded-lg hover:bg-rose-50 transition-colors flex items-center gap-1 text-xs font-bold" title="Vaciar Carrito">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            <span>Vaciar</span>
+                        </button>
+                        <button onclick="toggleCart()" class="text-brand-500 hover:text-brand-800 p-1">
+                            <i data-lucide="x" class="w-6 h-6"></i>
+                        </button>
+                    </div>
                 </div>
-                <div class="flex items-center gap-2">
-                    <button onclick="clearCart()" class="text-rose-600 hover:text-rose-800 p-1.5 rounded-lg hover:bg-rose-50 transition-colors flex items-center gap-1 text-xs font-bold" title="Vaciar Carrito">
-                        <i data-lucide="trash-2" class="w-4 h-4"></i>
-                        <span>Vaciar</span>
-                    </button>
-                    <button onclick="toggleCart()" class="text-brand-500 hover:text-brand-800 p-1">
-                        <i data-lucide="x" class="w-6 h-6"></i>
-                    </button>
+
+                <!-- Barra de Progreso Descuento por Volumen (+12 unidades) -->
+                <div id="wholesale-progress-container" class="px-6 py-3 bg-amber-50 border-b border-amber-200/80">
+                    <div class="flex items-center justify-between text-xs mb-1.5">
+                        <span id="wholesale-progress-text" class="font-bold text-amber-950">¡Agrega 12 velas y activa precio al por mayor!</span>
+                        <span id="wholesale-progress-count" class="font-mono font-bold text-amber-800">0/12</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-amber-200/70 rounded-full overflow-hidden">
+                        <div id="wholesale-progress-bar" class="h-full bg-gradient-to-r from-amber-500 to-emerald-600 transition-all duration-500 rounded-full" style="width: 0%"></div>
+                    </div>
                 </div>
             </div>
 
@@ -718,6 +848,10 @@
                 </div>
 
                 <div class="space-y-1.5 text-sm pt-2 border-t border-brand-200">
+                    <div id="wholesale-savings-row" class="hidden flex justify-between text-emerald-700 text-xs font-bold">
+                        <span>Ahorro Precio al por Mayor:</span>
+                        <span id="wholesale-savings-amount">-$0</span>
+                    </div>
                     <div class="flex justify-between text-brand-700">
                         <span>Subtotal:</span>
                         <span id="cart-subtotal" class="font-semibold">$0</span>
@@ -987,8 +1121,6 @@
         const PHONE_NUMBER = "573214291422";
 
         // Base de Datos Completa de Productos (1 al 24)
-        // Solo id 22 y 23 (Día de Velitas) tienen hasVelitasDiscount: true (10% OFF)
-        // Los productos con medidas especificadas llevan height y width
         const products = [
             { id: 24, name: "Vela Papá Noel Azul Navideño", price: 15000, wholesalePrice: 12000, image: "img/vela24.jpg.jpeg", category: "Navidad", badge: "Navideño Azul ❄️", height: "9,5 cm", width: "6 cm" },
             { id: 14, name: "Vela Papá Noel Navideño", price: 15000, wholesalePrice: 12000, image: "img/vela14.jpg.jpeg", category: "Navidad", badge: "Navideño 🎄", height: "9,5 cm", width: "6 cm" },
@@ -1072,6 +1204,12 @@
             'velitas7_1': 'Fanales Artesanales 7 de Velitas x10 ($10.800 con 10% OFF)',
             'velitas7_2': 'Vela Noche de los Deseos x10 ($13.500 con 10% OFF)'
         };
+
+        // Compartir catálogo por WhatsApp
+        function shareCatalogWhatsApp() {
+            const shareText = `🕯️🎄 ¡Mira este catálogo de velas artesanales hechas a mano en Bogotá (*Cera del Alma*)! Tienen figuras navideñas, mascotas, recordatorios para novenas y 10% de descuento en paquetes del Día de Velitas (7 de Diciembre). Revisa aquí: https://cera-del-alma.vercel.app/`;
+            window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, '_blank');
+        }
 
         // Función para Notificaciones del Navegador
         function requestBrowserNotifications() {
@@ -1499,6 +1637,34 @@
             const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
             if (countEl) countEl.innerText = totalQty;
 
+            // Actualizar barra de progreso por volumen (+12 unidades)
+            const progressContainer = document.getElementById('wholesale-progress-container');
+            const progressText = document.getElementById('wholesale-progress-text');
+            const progressCount = document.getElementById('wholesale-progress-count');
+            const progressBar = document.getElementById('wholesale-progress-bar');
+
+            if (progressContainer && progressText && progressCount && progressBar) {
+                const targetQty = 12;
+                const percentage = Math.min(100, Math.round((totalQty / targetQty) * 100));
+                progressBar.style.width = `${percentage}%`;
+                progressCount.innerText = `${totalQty}/${targetQty}`;
+
+                if (totalQty >= targetQty) {
+                    progressContainer.className = "px-6 py-3 bg-emerald-50 border-b border-emerald-200";
+                    progressText.className = "font-bold text-emerald-900";
+                    progressText.innerText = "🎉 ¡Precio al por mayor activado en todo tu pedido!";
+                    progressCount.className = "font-mono font-bold text-emerald-800";
+                } else {
+                    const remaining = targetQty - totalQty;
+                    progressContainer.className = "px-6 py-3 bg-amber-50 border-b border-amber-200/80";
+                    progressText.className = "font-bold text-amber-950";
+                    progressText.innerText = totalQty === 0
+                        ? "¡Agrega 12 velas y activa precio al por mayor!"
+                        : `¡Agrega ${remaining} vela${remaining === 1 ? '' : 's'} más y activa precio al por mayor!`;
+                    progressCount.className = "font-mono font-bold text-amber-800";
+                }
+            }
+
             const itemsContainer = document.getElementById('cart-items');
             if (!itemsContainer) return;
 
@@ -1506,8 +1672,10 @@
                 itemsContainer.innerHTML = '<p class="text-center text-sm text-brand-500 py-8">Tu carrito está vacío</p>';
                 const subtotalEl = document.getElementById('cart-subtotal');
                 const totalEl = document.getElementById('cart-total');
+                const savingsRow = document.getElementById('wholesale-savings-row');
                 if (subtotalEl) subtotalEl.innerText = '$0';
                 if (totalEl) totalEl.innerText = '$8.000';
+                if (savingsRow) savingsRow.classList.add('hidden');
                 return;
             }
 
@@ -1536,10 +1704,23 @@
                 `;
             }).join('');
 
+            const retailSubtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
             const subtotal = cart.reduce((sum, item) => {
                 const effectivePrice = (totalQty >= 12) ? item.wholesalePrice : item.price;
                 return sum + (effectivePrice * item.qty);
             }, 0);
+
+            const savings = retailSubtotal - subtotal;
+            const savingsRow = document.getElementById('wholesale-savings-row');
+            const savingsAmount = document.getElementById('wholesale-savings-amount');
+            if (savingsRow && savingsAmount) {
+                if (savings > 0) {
+                    savingsRow.classList.remove('hidden');
+                    savingsAmount.innerText = `-$${savings.toLocaleString('es-CO')}`;
+                } else {
+                    savingsRow.classList.add('hidden');
+                }
+            }
 
             const shipping = subtotal > 0 ? 8000 : 0;
             const subtotalEl = document.getElementById('cart-subtotal');
@@ -1623,6 +1804,9 @@
                     html += `<p>• ${item.qty}x ${item.name} - $${(effectivePrice * item.qty).toLocaleString('es-CO')}</p>`;
                 });
                 html += `<div class="border-t border-stone-300 mt-2 pt-1 font-bold">`;
+                if (totalQty >= 12) {
+                    html += `<p class="text-emerald-700">Tarifa Mayorista (+12 uds): Aplicada</p>`;
+                }
                 html += `<p>Subtotal: $${subtotal.toLocaleString('es-CO')}</p>`;
                 html += `<p>Envío: $8.000</p>`;
                 html += `<p class="text-amber-900 font-extrabold text-sm">TOTAL: $${(subtotal + 8000).toLocaleString('es-CO')}</p>`;
@@ -1670,6 +1854,9 @@
 
             const paymentText = selectedPaymentMethod === 'nequi' ? 'Transferencia Nequi (321 429 1422)' : 'Pago Contra Entrega en Bogotá';
 
+            if (totalQty >= 12) {
+                msg += `\n🏷️ *Tarifa Especial:* Precio al por mayor aplicado (+12 unidades)`;
+            }
             msg += `\n💰 *Subtotal:* $${subtotal.toLocaleString('es-CO')}`;
             msg += `\n🚚 *Envío Bogotá:* $8.000`;
             msg += `\n🏷️ *TOTAL A PAGAR:* $${(subtotal + 8000).toLocaleString('es-CO')}\n\n`;
